@@ -4,8 +4,8 @@ import {
   Text,
   StyleSheet,
   Alert,
-  SafeAreaView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import database from '@/db';
 import type ToolLoan from '@/db/models/ToolLoan';

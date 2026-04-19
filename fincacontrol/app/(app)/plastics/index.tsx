@@ -4,8 +4,8 @@ import {
   Text,
   FlatList,
   StyleSheet,
-  SafeAreaView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import database from '@/db';
 import type Block from '@/db/models/Block';
@@ -37,12 +37,12 @@ export default function PlasticsScreen() {
         <Button
           label="Ver Bloques"
           variant="ghost"
-          onPress={() => router.push('/(app)/plastics/blocks/index')}
+          onPress={() => router.push('/(app)/plastics/blocks')}
         />
         <Button
           label="Inventario Rollos"
           variant="ghost"
-          onPress={() => router.push('/(app)/plastics/rolls/index')}
+          onPress={() => router.push('/(app)/plastics/rolls')}
         />
       </View>
 
@@ -59,7 +59,7 @@ export default function PlasticsScreen() {
         }
         renderItem={({ item }) => (
           <Card
-            onPress={() => router.push(`/(app)/plastics/blocks/${item.id}/index`)}
+            onPress={() => router.push(`/(app)/plastics/blocks/${item.id}`)}
           >
             <Text style={styles.blockName}>{item.name}</Text>
             <Text style={styles.tap}>Toca para ver naves →</Text>

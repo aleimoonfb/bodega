@@ -7,9 +7,9 @@ import {
   TextInput,
   StyleSheet,
   Alert,
-  SafeAreaView,
   TouchableOpacity,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import database from '@/db';
 import type User from '@/db/models/User';
 import { Card } from '@/components/ui/Card';

@@ -1,6 +1,7 @@
 import { Database } from '@nozbe/watermelondb';
 import SQLiteAdapter from '@nozbe/watermelondb/adapters/sqlite';
 import { schema } from './schema';
+import { migrations } from './migrations';
 import User from './models/User';
 import Worker from './models/Worker';
 import Tool from './models/Tool';
@@ -15,6 +16,7 @@ import NavePlasticHistory from './models/NavePlasticHistory';
 
 const adapter = new SQLiteAdapter({
   schema,
+  migrations,
   dbName: 'fincacontrol',
   jsi: false,
   onSetUpError: (error) => {

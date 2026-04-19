@@ -2,6 +2,7 @@ import 'react-native-get-random-values';
 import React, { useEffect } from 'react';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { DatabaseProvider } from '@nozbe/watermelondb/DatabaseProvider';
 import database from '@/db';
 import { AuthProvider, useAuth } from '@/auth/AuthContext';
@@ -31,11 +32,13 @@ function AuthGate() {
 
 export default function RootLayout() {
   return (
-    <DatabaseProvider database={database}>
-      <AuthProvider>
-        <StatusBar style="light" />
-        <AuthGate />
-      </AuthProvider>
-    </DatabaseProvider>
+    <SafeAreaProvider>
+      <DatabaseProvider database={database}>
+        <AuthProvider>
+          <StatusBar style="light" />
+          <AuthGate />
+        </AuthProvider>
+      </DatabaseProvider>
+    </SafeAreaProvider>
   );
 }

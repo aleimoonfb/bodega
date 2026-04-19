@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, FlatList, StyleSheet, SafeAreaView } from 'react-native';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import database from '@/db';
 import type PlasticRoll from '@/db/models/PlasticRoll';
@@ -39,6 +40,11 @@ export default function RollsScreen() {
               <View style={styles.info}>
                 <Text style={styles.lot}>Lote: {item.lot}</Text>
                 <Text style={styles.type}>{PLASTIC_TYPE_LABELS[item.plasticType]}</Text>
+                {(item.widthM || item.lengthM) && (
+                  <Text style={styles.dims}>
+                    Medidas: {item.widthM ?? '—'}m × {item.lengthM ?? '—'}m
+                  </Text>
+                )}
                 <Text style={styles.date}>Fab: {formatDate(item.manufactureDate)}</Text>
                 <Text style={styles.qty}>Cantidad: {item.quantity}</Text>
               </View>
@@ -62,6 +68,7 @@ const styles = StyleSheet.create({
   info: { flex: 1 },
   lot: { fontSize: 16, fontWeight: '700', color: Colors.text },
   type: { fontSize: 14, color: Colors.textSecondary, marginTop: 2 },
+  dims: { fontSize: 13, color: Colors.accent, fontWeight: '600', marginTop: 2 },
   date: { fontSize: 13, color: Colors.textMuted, marginTop: 2 },
   qty: { fontSize: 14, fontWeight: '600', color: Colors.primary, marginTop: 4 },
   fab: { position: 'absolute', bottom: 20, left: 16, right: 16 },

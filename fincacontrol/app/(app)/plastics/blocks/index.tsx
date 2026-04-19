@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, FlatList, StyleSheet, SafeAreaView } from 'react-native';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import database from '@/db';
 import type Block from '@/db/models/Block';
@@ -27,7 +28,7 @@ export default function BlocksScreen() {
         contentContainerStyle={styles.list}
         ListEmptyComponent={<EmptyState title="Sin bloques" />}
         renderItem={({ item }) => (
-          <Card onPress={() => router.push(`/(app)/plastics/blocks/${item.id}/index`)}>
+          <Card onPress={() => router.push(`/(app)/plastics/blocks/${item.id}`)}>
             <Text style={styles.name}>{item.name}</Text>
           </Card>
         )}

@@ -10,6 +10,9 @@ export default class PlasticRoll extends Model {
   @field('plastic_type') plasticType!: PlasticType;
   @field('status') status!: RollStatus;
   @field('quantity') quantity!: number;
+  @field('width_m') widthM!: number | null;
+  @field('length_m') lengthM!: number | null;
+  @field('install_date') installDate!: number | null;
   @readonly @date('created_at') createdAt!: Date;
   @date('updated_at') updatedAt!: Date;
 }

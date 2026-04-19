@@ -4,8 +4,8 @@ import {
   Text,
   FlatList,
   StyleSheet,
-  SafeAreaView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Q } from '@nozbe/watermelondb';
 import database from '@/db';

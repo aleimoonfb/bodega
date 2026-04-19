@@ -3,9 +3,9 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Q } from '@nozbe/watermelondb';
 import database from '@/db';
@@ -28,7 +28,17 @@ export default function BlockDetailScreen() {
 
   useEffect(() => {
     if (!blockId) return;
-    database.get<Block>('blocks').find(blockId).then(setBlock);
+    // Guard: expo-router can pass "index" as blockId due to route collision
+    const isValidId = blockId.length > 8 && blockId !== 'index';
+    if (!isValidId) return;
+
+    database
+      .get<Block>('blocks')
+      .find(blockId)
+      .then(setBlock)
+      .catch((err) => {
+        console.warn('[BlockDetail] Block not found:', blockId, err?.message);
+      });
     const sub = database
       .get<Nave>('naves')
       .query(Q.where('block_id', blockId), Q.sortBy('name', Q.asc))
@@ -69,17 +79,6 @@ export default function BlockDetailScreen() {
           <Text style={styles.empty}>Sin naves. Agrega la primera.</Text>
         )}
 
-        <View style={styles.legend}>
-          <View style={styles.legendItem}>
-            <View style={[styles.dot, { backgroundColor: Colors.statusAvailable + '55' }]} />
-            <Text style={styles.legendText}>Con plástico activo</Text>
-          </View>
-          <View style={styles.legendItem}>
-            <View style={[styles.dot, { backgroundColor: Colors.surfaceVariant }]} />
-            <Text style={styles.legendText}>Sin plástico</Text>
-          </View>
-        </View>
-
         {role === 'ADMIN' && (
           <View style={styles.footer}>
             <Button
@@ -98,14 +97,5 @@ const styles = StyleSheet.create({
   title: { fontSize: 24, fontWeight: '800', color: Colors.text },
   subtitle: { fontSize: 14, color: Colors.textMuted, marginTop: 4 },
   empty: { textAlign: 'center', color: Colors.textMuted, padding: 32 },
-  legend: {
-    flexDirection: 'row',
-    gap: 20,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  dot: { width: 16, height: 16, borderRadius: 4, borderWidth: 1, borderColor: Colors.border },
-  legendText: { fontSize: 13, color: Colors.textSecondary },
   footer: { padding: 16, paddingTop: 8 },
 });
